@@ -18,16 +18,16 @@ public class HibernateUtil {
             return new Configuration()
                     .configure("hibernate.cfg.xml")
                     .addAnnotatedClass(Login.class)
+                    .addAnnotatedClass(TarifPS.class)
+                    .addAnnotatedClass(Pelanggan.class)
+                    .addAnnotatedClass(Rental.class)
                     .buildSessionFactory();
 
-        } catch (Throwable ex) {
-
-            System.err.println(
-                "Gagal membuat SessionFactory: " + ex.getMessage()
-            );
-
+            } catch (Throwable ex) {
+            System.err.println("Gagal membuat SessionFactory:");
+            ex.printStackTrace();
             throw new ExceptionInInitializerError(ex);
-        }
+            }
     }
 
     public static SessionFactory getSessionFactory() {

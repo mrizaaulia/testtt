@@ -13,8 +13,8 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan(basePackages = "com.mycompany.rizaps")
 public class SpringConfig {
 
-    @Bean
+    @Bean(destroyMethod = "")
     public SessionFactory sessionFactory() {
-        return HibernateUtil.getSessionFactory();
-    }
+    return HibernateUtil.getSessionFactory();
+}
 }
